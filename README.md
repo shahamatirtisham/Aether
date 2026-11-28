@@ -1,4 +1,4 @@
-# SmartCampus
+# AETHER
 
 ### Face-Assisted Classroom Attendance and Residential Dining Management System
 
