@@ -44,3 +44,38 @@ JOIN aether.meal_periods AS mp ON mp.period_id = ms.period_id
 WHERE mp.code = 'dinner' AND ms.service_date = CURRENT_DATE + 1;
 
 SELECT aether.f_meal_eligibility('999999999', 0) AS unknown_student;
+
+/*
+SELECT
+    student_id,
+    full_name,
+    funding_type,
+    registry_status
+FROM aether.students
+ORDER BY student_id;
+
+SELECT 'Students' AS table_name, COUNT(*) FROM aether.students
+UNION ALL
+SELECT 'Staff', COUNT(*) FROM aether.staff_users
+UNION ALL
+SELECT 'Entitlements', COUNT(*) FROM aether.dining_entitlements
+UNION ALL
+SELECT 'Meal services', COUNT(*) FROM aether.meal_services
+UNION ALL
+SELECT 'Meal claims', COUNT(*) FROM aether.meal_claims;
+
+Test all 50 students' eligibility
+
+SELECT
+    s.student_id,
+    s.full_name,
+    aether.f_meal_eligibility(
+        s.student_id,
+        ms.service_id
+    ) AS eligibility
+FROM aether.students AS s
+CROSS JOIN aether.f_current_meal_service() AS ms
+WHERE ms.meal_code = 'lunch'
+ORDER BY s.student_id;
+
+*/
