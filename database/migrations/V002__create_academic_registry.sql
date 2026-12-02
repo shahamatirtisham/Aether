@@ -13,8 +13,8 @@ create table aether.departments(
     CONSTRAINT ck_departments_code 
         CHECK (btrim(department_code) <> ''),
         
-    CONSTRAINT ck_departments_name 
-        CHECK (btrim(name) <> ''),
+    CONSTRAINT ck_departments_department_name 
+        CHECK (btrim(department_name) <> ''),
 
     CONSTRAINT ck_departments_card_digit 
         CHECK (card_digit ~ '^[0-9]$')
@@ -24,7 +24,7 @@ CREATE TABLE aether.programs (
     program_id integer GENERATED ALWAYS AS IDENTITY,
     department_id integer NOT NULL,
     program_code text NOT NULL,
-    name text NOT NULL,
+    department_name text NOT NULL,
     card_digit text,
 
     
@@ -42,8 +42,8 @@ CREATE TABLE aether.programs (
     CONSTRAINT ck_programs_code 
         CHECK (btrim(program_code) <> ''),
     
-    CONSTRAINT ck_programs_name 
-        CHECK (btrim(name) <> ''),
+    CONSTRAINT ck_programs_department_name 
+        CHECK (btrim(department_name) <> ''),
 
     CONSTRAINT ck_programs_digit 
         CHECK (card_digit ~ '^[0-9]$')

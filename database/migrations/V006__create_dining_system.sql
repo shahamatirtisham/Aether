@@ -1,4 +1,4 @@
-CREATE TABLE aether.dining_timings (
+CREATE TABLE aether.dining_entitlements (
     student_id TEXT NOT NULL,
 
     valid_from TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -6,7 +6,7 @@ CREATE TABLE aether.dining_timings (
 
     approved_by BIGINT NOT NULL,
 
-    CONSTRAINT pk_dining_timings
+    CONSTRAINT pk_dining_entitlements
         PRIMARY KEY (student_id),
 
     CONSTRAINT fk_entitlements_student
@@ -209,7 +209,7 @@ ON aether.meal_claims (service_id, student_id)
 WHERE cancelled_at IS NULL;
 
 REVOKE ALL ON TABLE
-    aether.dining_timings,
+    aether.dining_entitlements,
     aether.serving_points,
     aether.meal_periods,
     aether.meal_services,

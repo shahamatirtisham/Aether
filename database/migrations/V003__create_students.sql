@@ -7,7 +7,7 @@ CREATE TABLE aether.students(
     admission_rank integer,
     funding_type text NOT NULL,
     registry_status text NOT NULL DEFAULT 'active',
-    created_at timestampz NOT NULL DEFAULT now(),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
 
     CONSTRAINT pk_students PRIMARY KEY (student_id),
     
@@ -58,7 +58,6 @@ CREATE TABLE aether.student_private_details (
     
     CONSTRAINT ck_private_details_father 
         CHECK (btrim(father_name) <> ''),
-    
     CONSTRAINT ck_private_details_mother 
         CHECK (btrim(mother_name) <> '')
 );
