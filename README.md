@@ -1,96 +1,54 @@
-# AETHER
+# PostgreSQL setup
 
-### Face-Assisted Classroom Attendance and Residential Dining Management System
+## 1. Start PostgreSQL
 
-![Status](https://img.shields.io/badge/Status-In%20Development-orange)
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+Install PostgreSQL and its command-line client, `psql`, if needed. On Ubuntu or Debian, run:
 
-## Overview
+```bash
+sudo apt install postgresql postgresql-client
+sudo systemctl start postgresql
+```
 
-SmartCampus is an AI-assisted campus management system designed to streamline classroom attendance and residential dining operations through computer vision, relational databases, and software engineering.
+Check that the local server is accepting connections:
 
-This project is being developed as a combined Software Development and RDBMS Lab project at the Islamic University of Technology (IUT).
+```bash
+pg_isready -h localhost -p 5432
+```
 
-## Objectives
+## 2. Create a local user and database
 
-- Streamline classroom attendance.
-- Manage residential dining eligibility.
-- Prevent duplicate attendance and meal claims.
-- Maintain a centralized student database.
-- Provide administrative dashboards and reports.
-- Ensure data integrity, security, and accountability.
+On Linux, open psql as the PostgreSQL administrator:
 
-## Core Features
+```bash
+sudo -u postgres psql
+```
 
-### Student Management
+At the psql prompt, run these commands once. The password command prompts you to enter a local development password.
 
-- Student registration and profile management
-- Residential and non-residential classification
-- Consent-based face enrollment
+```sql
+CREATE ROLE aether_dev LOGIN;
+\password aether_dev
+CREATE DATABASE aether OWNER aether_dev;
+\q
+```
 
-### Classroom Attendance
+## 3. Verify the connection
 
-- Face-assisted student verification
-- Course and class session management
-- Duplicate attendance prevention
-- Attendance reports and manual corrections
+Back in your terminal, connect as the new user:
 
-### Residential Dining Management
+```bash
+psql -h localhost -p 5432 -U aether_dev -d aether -c "SELECT current_database(), current_user;"
+```
 
-- Meal eligibility verification
-- Breakfast, lunch, and dinner management
-- Duplicate meal claim prevention
-- Authorized guest meals and exceptions
+Enter the password you set in step 2. The result should show database `aether` and user `aether_dev`.
 
-### Administration
+## 4. Create the first tables
 
-- Role-based access control
-- Administrative dashboards
-- Audit logs
-- Manual student-ID verification
-- Secure data management
+The SQL files in `database/migrations/` are drafts. Fill in migration 001 using the [migration guide](docs/migration.md#001--register-one-student). Then run it from the repository root.
 
-## Proposed Technology Stack
+```bash
+psql -h localhost -p 5432 -U aether_dev -d aether -X -v ON_ERROR_STOP=1 -f database/migrations/001_student_management.sql
+psql -h localhost -p 5432 -U aether_dev -d aether -c '\dt aether.*'
+```
 
-| Component | Technology |
-|---|---|
-| Frontend | React |
-| Backend | Python, FastAPI |
-| Database | PostgreSQL |
-| Deep Learning | PyTorch |
-| Computer Vision | OpenCV |
-| ORM | SQLAlchemy |
-| Deployment | Docker |
-
-## Development Roadmap
-
-- [ ] Requirements Analysis
-- [ ] Software Requirements Specification
-- [ ] System Architecture
-- [ ] ER Diagram and Database Design
-- [ ] Authentication and Authorization
-- [ ] Student Management
-- [ ] Face Verification Module
-- [ ] Classroom Attendance Module
-- [ ] Residential Dining Module
-- [ ] Dashboard and Reporting
-- [ ] Testing and Evaluation
-- [ ] Deployment and Documentation
-
-## Privacy and Security
-
-SmartCampus is designed for controlled, consent-based identity verification. Manual verification is available when biometric matching fails. The system does not use continuous surveillance or automatically deny essential services based on recognition failures.
-
-## Project Information
-
-- **Institution:** Islamic University of Technology (IUT)
-- **Department:** Computer Science and Engineering
-- **Project:** Software Development and RDBMS Lab
-- **Status:** Under Development
-
----
-
-**SmartCampus — Building a smarter campus through responsible technology.**
+The second command should list `departments`, `programs`, `students`, and `student_private_details`.
