@@ -1,0 +1,184 @@
+erDiagram
+    departments {
+        integer department_id PK "PK"
+        varchar_10 department_code UK "UQ, NN"
+        varchar_100 department_name "NN"
+    }
+    halls {
+        integer hall_id PK "PK"
+        varchar_100 hall_name UK "UQ, NN"
+    }
+    student_categories {
+        integer category_id PK "PK"
+        varchar_30 category_code UK "UQ, NN"
+        varchar_80 category_name "NN"
+    }
+    students {
+        varchar_20 student_id PK "PK"
+        varchar_150 full_name "NN"
+        integer department_id FK "FK, NN"
+        integer category_id FK "FK, NN"
+        integer hall_id FK "FK, NULL"
+        varchar_20 room_number "NULL"
+        smallint entry_year "NULL"
+        varchar_20 status "NN"
+        timestamptz created_at "NN"
+    }
+    staff_users {
+        bigint staff_id PK "PK"
+        varchar_150 full_name "NN"
+        name db_login UK "UQ, NN"
+        boolean is_active "NN"
+    }
+    roles {
+        integer role_id PK "PK"
+        varchar_30 role_code UK "UQ, NN"
+    }
+    user_roles {
+        bigint staff_id PK,FK "PK, FK"
+        integer role_id PK,FK "PK, FK"
+        timestamptz assigned_at "NN"
+    }
+    academic_terms {
+        integer term_id PK "PK"
+        varchar_30 term_code UK "UQ, NN"
+        date starts_on "NN"
+        date ends_on "NN"
+    }
+    courses {
+        integer course_id PK "PK"
+        varchar_20 course_code UK "UQ, NN"
+        varchar_150 course_name "NN"
+        integer department_id FK "FK, NN"
+    }
+    course_offerings {
+        bigint offering_id PK "PK"
+        integer course_id FK "FK, NN"
+        integer term_id FK "FK, NN"
+        bigint lecturer_id FK "FK, NN"
+        varchar_20 section_code "NN"
+    }
+    course_enrollments {
+        bigint offering_id PK,FK "PK, FK"
+        varchar_20 student_id PK,FK "PK, FK"
+        timestamptz enrolled_at "NN"
+        timestamptz withdrawn_at "NULL"
+    }
+    class_sessions {
+        bigint session_id PK "PK"
+        bigint offering_id FK "FK, NN"
+        varchar_50 room_label "NN"
+        timestamptz starts_at "NN"
+        timestamptz ends_at "NN"
+        timestamptz opens_at "NN"
+        timestamptz late_after "NN"
+        timestamptz closes_at "NN"
+        varchar_20 status "NN"
+    }
+    attendance_records {
+        bigint session_id PK,FK "PK, FK*"
+        varchar_20 student_id PK,FK "PK, FK*"
+        bigint offering_id FK "FK*"
+        varchar_20 status "NN"
+        timestamptz check_in_at "NN"
+        varchar_20 method "NN"
+        bigint recorded_by FK "FK, NN"
+        bigint reviewed_by FK "FK, NULL"
+        text review_reason "NULL"
+    }
+    meal_periods {
+        integer meal_period_id PK "PK"
+        varchar_20 period_code UK "UQ, NN"
+        varchar_60 period_name "NN"
+        time default_start "NN"
+        time default_end "NN"
+    }
+    meal_services {
+        bigint service_id PK "PK"
+        integer meal_period_id FK "FK, NN"
+        date service_date "NN"
+        timestamptz opens_at "NN"
+        timestamptz closes_at "NN"
+        varchar_20 status "NN"
+    }
+    dining_entitlements {
+        bigint entitlement_id PK "PK"
+        varchar_20 student_id FK "FK, NN"
+        integer meal_period_id FK "FK, NN"
+        date valid_from "NN"
+        date valid_until "NN"
+        varchar_20 source "NN"
+        varchar_20 status "NN"
+        bigint authorized_by FK "FK, NN"
+        text reason "NULL"
+    }
+    meal_claims {
+        bigint claim_id PK "PK"
+        bigint service_id FK "FK*"
+        bigint entitlement_id FK "FK*"
+        varchar_20 student_id FK "FK*"
+        integer meal_period_id FK "FK*"
+        timestamptz claimed_at "NN"
+        varchar_20 status "NN"
+        varchar_20 method "NN"
+        bigint recorded_by FK "FK, NN"
+        bigint cancelled_by FK "FK, NULL"
+        text cancel_reason "NULL"
+        timestamptz cancelled_at "NULL"
+    }
+    consent_records {
+        bigint consent_id PK "PK"
+        varchar_20 student_id FK "FK, NN"
+        varchar_20 purpose "NN"
+        varchar_30 notice_version "NN"
+        timestamptz granted_at "NN"
+        timestamptz withdrawn_at "NULL"
+    }
+    face_templates {
+        bigint template_id PK "PK"
+        varchar_20 student_id FK "FK*"
+        bigint consent_id FK "FK*"
+        bytea encrypted_template "NULL"
+        varchar_80 model_version "NN"
+        timestamptz created_at "NN"
+        timestamptz revoked_at "NULL"
+    }
+    audit_events {
+        bigint event_id PK "PK"
+        bigint actor_id FK "FK, NULL"
+        name db_principal "NN"
+        timestamptz occurred_at "NN"
+        varchar_40 action "NN"
+        varchar_63 target_table "NN"
+        jsonb target_key "NULL"
+        jsonb old_values "NULL"
+        jsonb new_values "NULL"
+        text reason "NULL"
+    }
+    departments ||..o{ students : "department"
+    halls |o..o{ students : "residence"
+    student_categories ||..o{ students : "category"
+    staff_users ||--o{ user_roles : "staff"
+    roles ||--o{ user_roles : "role"
+    departments ||..o{ courses : "department"
+    courses ||..o{ course_offerings : "course"
+    academic_terms ||..o{ course_offerings : "term"
+    staff_users ||..o{ course_offerings : "lecturer"
+    course_offerings ||--o{ course_enrollments : "offering"
+    students ||--o{ course_enrollments : "student"
+    course_offerings ||..o{ class_sessions : "offering"
+    class_sessions ||--o{ attendance_records : "session + offering"
+    course_enrollments ||..o{ attendance_records : "offering + student"
+    staff_users ||..o{ attendance_records : "recorded by"
+    staff_users |o..o{ attendance_records : "reviewed by"
+    meal_periods ||..o{ meal_services : "period"
+    students ||..o{ dining_entitlements : "student"
+    meal_periods ||..o{ dining_entitlements : "period"
+    staff_users ||..o{ dining_entitlements : "authorized by"
+    meal_services ||..o{ meal_claims : "service + period"
+    dining_entitlements ||..o{ meal_claims : "entitlement + student + period"
+    staff_users ||..o{ meal_claims : "recorded by"
+    staff_users |o..o{ meal_claims : "cancelled by"
+    students ||..o{ consent_records : "student"
+    consent_records ||..o{ face_templates : "consent + student"
+    staff_users |o..o{ audit_events : "actor"
