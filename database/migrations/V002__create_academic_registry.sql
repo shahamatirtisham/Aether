@@ -5,7 +5,9 @@ create table aether.departments(
     card_digit text,
 
     CONSTRAINT pk_departments PRIMARY KEY (department_id),
+    
     CONSTRAINT uq_departments_code UNIQUE (department_code),
+    
     CONSTRAINT uq_departments_card_digit UNIQUE (card_digit),
 
     CONSTRAINT ck_departments_code 
@@ -25,13 +27,16 @@ CREATE TABLE aether.programs (
     name text NOT NULL,
     card_digit text,
 
+    
     CONSTRAINT pk_programs PRIMARY KEY (program_id),
+   
     CONSTRAINT fk_programs_department 
         FOREIGN KEY (department_id)
         REFERENCES aether.departments(department_id) 
         ON DELETE RESTRICT,
-        
+
     CONSTRAINT uq_programs_department_code UNIQUE (department_id, program_code),
+    
     CONSTRAINT uq_programs_department_digit UNIQUE (department_id, card_digit),
     
     CONSTRAINT ck_programs_code 
