@@ -1,0 +1,44 @@
+[project]
+name = "ai"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Toffeeek", email = "tawfiq.ahmed.1501@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "dill>=0.4.1",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "opencv-contrib-python>=5.1.0.95",
+    "pandas>=3.1.2",
+    "pandas-stubs~=3.1.2",
+    "pillow>=13.0.0",
+    "scikit-learn>=1.9.1",
+    "torch>=2.15.0",
+    "torchvision>=0.29.2",
+    "tqdm>=4.70.1",
+    "ultralytics>=8.4.226",
+]
+
+[project.scripts]
+ai = "ai:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyterlab>=4.6.6",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.uv]
+# OpenCV contrib provides the cv2 module that Ultralytics imports.
+exclude-dependencies = [
+    { package = { name = "ultralytics" }, dependencies = ["opencv-python"] },
+]
