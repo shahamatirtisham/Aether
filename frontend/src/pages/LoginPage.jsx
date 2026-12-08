@@ -144,16 +144,7 @@ function LoginPage() {
           {/* Footer */}
           <CardFooter className="flex flex-col gap-1 text-center text-sm text-muted-foreground">
             <p>Forgot password?</p>
-
-            <p>
-              Contact your{" "}
-              <a
-                href=""
-                className="font-medium text-primary underline-offset-4 hover:underline"
-              >
-                administrator
-              </a>
-            </p>
+            <p>Contact your administrator.</p>
           </CardFooter>
 
         </Card>
