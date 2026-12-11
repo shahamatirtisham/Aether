@@ -3,6 +3,7 @@ import {
   UserRound,
   UserPlus,
   UserPen,
+  Users,
   ScanFace,
   Scan,
   Menu,
@@ -35,6 +36,11 @@ const navigationItems = [
     id: "add-students",
     label: "Add Students",
     icon: UserPlus,
+  },
+  {
+    id: "student-info",
+    label: "Student Info",
+    icon: Users,
   },
   {
     id: "edit-students",

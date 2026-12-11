@@ -1,13 +1,12 @@
 
 import { useEffect, useState } from "react";
 
-import { Card } from "@/components/ui/card";
-
 import SidebarLayout from "@/components/layout/SidebarLayout";
 import DashboardLayout from "@/components/layout/DashboardLayout";
 
 import Profile from "@/components/dashboard/Profile";
 import AddStudents from "@/components/dashboard/AddStudents";
+import StudentInfo from "@/components/dashboard/StudentInfo";
 import EditStudents from "@/components/dashboard/EditStudents";
 import FaceEnrollment from "@/components/dashboard/FaceEnrollment";
 import FaceVerification from "@/components/dashboard/FaceVerification";
@@ -43,6 +42,9 @@ function HomePage({
     switch (activeModule) {
       case "add-students":
         return <AddStudents />;
+      
+      case "student-info":
+        return <StudentInfo />;
 
       case "edit-students":
         return <EditStudents />;
@@ -66,24 +68,22 @@ function HomePage({
   };
 
   return (
-    <Card className="h-dvh overflow-hidden rounded-none border-0 bg-background p-4 text-foreground shadow-none sm:p-6">
-      <div className="mx-auto flex h-full min-h-0 w-full max-w-[1600px] flex-col gap-6 md:flex-row">
+    <div className="mx-auto flex min-h-screen w-full max-w-[1600px] flex-col gap-6 p-4 md:flex-row">
 
-        {/* Left navigation */}
-        <SidebarLayout
-          user={user}
-          activeModule={activeModule}
-          onModuleChange={setActiveModule}
-          onProfileClick={() => setActiveModule("profile")}
-        />
+    {/* Left navigation */}
+    <SidebarLayout
+      user={user}
+      activeModule={activeModule}
+      onModuleChange={setActiveModule}
+      onProfileClick={() => setActiveModule("profile")}
+    />
 
-        {/* Right dashboard content */}
-        <DashboardLayout>
-          {renderContent()}
-        </DashboardLayout>
+    {/* Right dashboard content */}
+    <DashboardLayout>
+      {renderContent()}
+    </DashboardLayout>
 
-      </div>
-    </Card>
+  </div>
   );
 }
 

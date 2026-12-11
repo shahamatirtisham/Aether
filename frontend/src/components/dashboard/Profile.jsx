@@ -18,10 +18,10 @@ function Profile({
   onLogout,
 }) {
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <div className="flex min-h-[calc(100vh-180px)] flex-col">
 
       {/* Theme Toggle */}
-      <div className="flex justify-end">
+      <div className="mt-auto flex justify-end">
         <Toggle
           variant="outline"
           size="lg"
