@@ -16,6 +16,8 @@ function HomePage({
   role = "Administrator",
   profileImage = "",
   onLogout,
+  searchStudentById,
+  enrollStudentFace,
 }) {
   // Profile is the default page
   const [activeModule, setActiveModule] = useState("profile");
@@ -42,7 +44,7 @@ function HomePage({
     switch (activeModule) {
       case "add-students":
         return <AddStudents />;
-      
+
       case "student-info":
         return <StudentInfo />;
 
@@ -50,7 +52,12 @@ function HomePage({
         return <EditStudents />;
 
       case "face-enrollment":
-        return <FaceEnrollment />;
+        return (
+          <FaceEnrollment
+            onSearch={searchStudentById}
+            onEnroll={enrollStudentFace}
+          />
+        );
 
       case "face-verification":
         return <FaceVerification />;
@@ -70,20 +77,20 @@ function HomePage({
   return (
     <div className="mx-auto flex min-h-screen w-full max-w-[1600px] flex-col gap-6 p-4 md:flex-row">
 
-    {/* Left navigation */}
-    <SidebarLayout
-      user={user}
-      activeModule={activeModule}
-      onModuleChange={setActiveModule}
-      onProfileClick={() => setActiveModule("profile")}
-    />
+      {/* Left navigation */}
+      <SidebarLayout
+        user={user}
+        activeModule={activeModule}
+        onModuleChange={setActiveModule}
+        onProfileClick={() => setActiveModule("profile")}
+      />
 
-    {/* Right dashboard content */}
-    <DashboardLayout>
-      {renderContent()}
-    </DashboardLayout>
+      {/* Right dashboard content */}
+      <DashboardLayout>
+        {renderContent()}
+      </DashboardLayout>
 
-  </div>
+    </div>
   );
 }
 
